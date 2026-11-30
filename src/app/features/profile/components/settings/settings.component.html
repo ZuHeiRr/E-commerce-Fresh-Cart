@@ -1,0 +1,393 @@
+
+<div class="min-w-0">
+
+  <!-- Page Title -->
+  <div class="mb-6">
+    <h2 class="text-xl font-bold text-gray-800">
+      {{ 'settings.title' | translate }}
+    </h2>
+
+    <p class="text-gray-500 text-sm mt-1">
+      {{ 'settings.sub' | translate }}
+    </p>
+  </div>
+
+  <!-- Profile Information Card -->
+  <section class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden mb-6">
+
+    <div class="p-5 sm:p-6">
+
+      <!-- Card Header -->
+      <div class="flex items-center gap-3 mb-6">
+        <div class="w-11 h-11 rounded-xl bg-green-100 text-green-600 flex items-center justify-center">
+          <i class="fa-solid fa-user text-lg"></i>
+        </div>
+
+        <div>
+          <h3 class="font-bold text-gray-800">
+            {{ 'settings.profileInfo' | translate }}
+          </h3>
+
+          <p class="text-xs text-gray-500 mt-1">
+            {{ 'settings.profileInfoSub' | translate }}
+          </p>
+        </div>
+      </div>
+
+      <!-- Profile Form -->
+      <form [formGroup]="profileForm" class="space-y-5">
+
+        <!-- Name -->
+        <div class="p-4 rounded-xl border border-gray-100">
+          <div class="flex items-center justify-between gap-3">
+
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-lg bg-green-50 flex items-center justify-center">
+                <i class="fa-solid fa-user text-green-600"></i>
+              </div>
+
+              <div>
+                <p class="text-xs text-gray-400">{{ 'settings.fullName' | translate }}</p>
+
+                <p class="text-sm font-semibold text-gray-800">
+                  {{ profileForm.get('name')?.value || ('settings.notProvided' | translate) }}
+                </p>
+              </div>
+            </div>
+
+            @if (editingField === null) {
+              <button type="button"
+                (click)="editField('name')"
+                class="text-sm text-green-600 font-semibold hover:text-green-700">
+                <i class="fa-solid fa-pen me-1"></i>
+                {{ 'settings.edit' | translate }}
+              </button>
+            }
+
+          </div>
+
+          @if (editingField === 'name') {
+            <div class="mt-4 space-y-3">
+
+              <input
+                type="text"
+                formControlName="name"
+                [placeholder]="'settings.phName' | translate"
+                class="w-full px-4 py-3 rounded-lg border border-gray-200 outline-none focus:border-green-500"/>
+
+              @if (profileForm.get('name')?.hasError('minlength') && profileForm.get('name')?.dirty) {
+                <p class="text-red-500 text-xs">
+                  {{ 'validation.nameMin' | translate }}
+                </p>
+              }
+
+              <div class="flex gap-2">
+                <button
+                  type="button"
+                  (click)="saveUserData()"
+                  [disabled]="saving || profileForm.get('name')?.invalid"
+                  class="px-4 py-2 rounded-lg bg-green-600 text-white text-sm disabled:opacity-50 disabled:cursor-not-allowed">
+                  {{ (saving ? 'settings.saving' : 'settings.save') | translate }}
+                </button>
+
+                <button
+                  type="button"
+                  (click)="cancelEdit()"
+                  [disabled]="saving"
+                  class="px-4 py-2 rounded-lg bg-gray-100 text-gray-600 text-sm disabled:opacity-50">
+                  {{ 'swal.cancel' | translate }}
+                </button>
+              </div>
+
+            </div>
+          }
+        </div>
+
+        <!-- Email -->
+        <div class="p-4 rounded-xl border border-gray-100">
+          <div class="flex items-center justify-between gap-3">
+
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-lg bg-blue-50 flex items-center justify-center">
+                <i class="fa-solid fa-envelope text-blue-600"></i>
+              </div>
+
+              <div>
+                <p class="text-xs text-gray-400">{{ 'common.emailAddress' | translate }}</p>
+
+                <p class="text-sm font-semibold text-gray-800">
+                  {{ profileForm.get('email')?.value || ('settings.notProvided' | translate) }}
+                </p>
+              </div>
+            </div>
+
+            @if (editingField === null) {
+              <button type="button"
+                (click)="editField('email')"
+                class="text-sm text-green-600 font-semibold hover:text-green-700">
+                <i class="fa-solid fa-pen me-1"></i>
+                {{ 'settings.edit' | translate }}
+              </button>
+            }
+
+          </div>
+
+          @if (editingField === 'email') {
+            <div class="mt-4 space-y-3">
+
+              <input
+                type="email"
+                formControlName="email"
+                [placeholder]="'settings.phEmail' | translate"
+                class="w-full px-4 py-3 rounded-lg border border-gray-200 outline-none focus:border-green-500"/>
+
+              @if (profileForm.get('email')?.hasError('email') && profileForm.get('email')?.dirty) {
+                <p class="text-red-500 text-xs">
+                  {{ 'validation.emailInvalid' | translate }}
+                </p>
+              }
+
+              <div class="flex gap-2">
+                <button
+                  type="button"
+                  (click)="saveUserData()"
+                  [disabled]="saving || profileForm.get('email')?.invalid"
+                  class="px-4 py-2 rounded-lg bg-green-600 text-white text-sm disabled:opacity-50 disabled:cursor-not-allowed">
+                  {{ (saving ? 'settings.saving' : 'settings.save') | translate }}
+                </button>
+
+                <button
+                  type="button"
+                  (click)="cancelEdit()"
+                  [disabled]="saving"
+                  class="px-4 py-2 rounded-lg bg-gray-100 text-gray-600 text-sm disabled:opacity-50">
+                  {{ 'swal.cancel' | translate }}
+                </button>
+              </div>
+
+            </div>
+          }
+        </div>
+
+        <!-- Phone -->
+        <div class="p-4 rounded-xl border border-gray-100">
+          <div class="flex items-center justify-between gap-3">
+
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-lg bg-amber-50 flex items-center justify-center">
+                <i class="fa-solid fa-phone text-amber-600"></i>
+              </div>
+
+              <div>
+                <p class="text-xs text-gray-400">{{ 'common.phoneNumber' | translate }}</p>
+
+                <p class="text-sm font-semibold text-gray-800">
+                  {{ profileForm.get('phone')?.value || ('settings.notProvided' | translate) }}
+                </p>
+              </div>
+            </div>
+
+            @if (editingField === null) {
+              <button type="button"
+                (click)="editField('phone')"
+                class="text-sm text-green-600 font-semibold hover:text-green-700">
+                <i class="fa-solid fa-pen me-1"></i>
+                {{ 'settings.edit' | translate }}
+              </button>
+            }
+
+          </div>
+
+          @if (editingField === 'phone') {
+            <div class="mt-4 space-y-3">
+
+              <input
+                type="tel"
+                formControlName="phone"
+                [placeholder]="'settings.phPhone' | translate"
+                class="w-full px-4 py-3 rounded-lg border border-gray-200 outline-none focus:border-green-500"/>
+
+              @if (profileForm.get('phone')?.hasError('pattern') && profileForm.get('phone')?.dirty) {
+                <p class="text-red-500 text-xs">
+                  {{ 'validation.phoneValidShort' | translate }}
+                </p>
+              }
+
+              <div class="flex gap-2">
+                <button
+                  type="button"
+                  (click)="saveUserData()"
+                  [disabled]="saving || profileForm.get('phone')?.invalid"
+                  class="px-4 py-2 rounded-lg bg-green-600 text-white text-sm disabled:opacity-50 disabled:cursor-not-allowed">
+                  {{ (saving ? 'settings.saving' : 'settings.save') | translate }}
+                </button>
+
+                <button
+                  type="button"
+                  (click)="cancelEdit()"
+                  [disabled]="saving"
+                  class="px-4 py-2 rounded-lg bg-gray-100 text-gray-600 text-sm disabled:opacity-50">
+                  {{ 'swal.cancel' | translate }}
+                </button>
+              </div>
+
+            </div>
+          }
+        </div>
+
+      </form>
+
+    </div>
+
+    <!-- Account Information -->
+    <div class="bg-gray-50 border-t border-gray-100 p-5 sm:p-6">
+
+      <h3 class="font-bold text-gray-800 text-sm mb-4">
+        {{ 'settings.accountInfo' | translate }}
+      </h3>
+
+      <div class="flex items-center justify-between mb-3">
+        <span class="text-xs text-gray-500">{{ 'settings.userId' | translate }}</span>
+        <span class="text-xs text-gray-400 break-all ms-4">
+          {{ userId() }}
+        </span>
+      </div>
+
+      <div class="flex items-center justify-between">
+        <span class="text-xs text-gray-500">{{ 'settings.role' | translate }}</span>
+
+        <span class="px-3 py-1 rounded-md bg-green-100 text-green-700 text-xs font-semibold">
+          {{ ('settings.roles.' + userRole()) | translate }}
+        </span>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Change Password Card -->
+  <section class="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 sm:p-6">
+
+    <!-- Card Header -->
+    <div class="flex items-center gap-3 mb-6">
+
+      <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center">
+        <i class="fa-solid fa-lock text-lg"></i>
+      </div>
+
+      <div>
+        <h3 class="font-bold text-gray-800">
+          {{ 'settings.changePassword' | translate }}
+        </h3>
+
+        <p class="text-xs text-gray-500 mt-1">
+          {{ 'settings.changePasswordSub' | translate }}
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Password Form -->
+    <form
+      [formGroup]="changePasswordForm"
+      (ngSubmit)="changePassword()"
+      class="space-y-4">
+
+      <!-- Current Password -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-2">
+          {{ 'settings.currentPassword' | translate }}
+        </label>
+
+        <input
+          type="password"
+          formControlName="currentPassword"
+          [placeholder]="'settings.phCurrent' | translate"
+          class="w-full px-4 py-2.5 rounded-lg border border-gray-200 text-sm outline-none focus:border-green-500"/>
+
+        @if (submitted && changePasswordForm.get('currentPassword')?.hasError('required')) {
+          <p class="text-red-500 text-xs mt-1">
+            {{ 'settings.currentRequired' | translate }}
+          </p>
+        }
+      </div>
+
+      <!-- New Password -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-2">
+          {{ 'auth.newPassword' | translate }}
+        </label>
+
+        <input
+          type="password"
+          formControlName="password"
+          [placeholder]="'auth.phNewPassword' | translate"
+          class="w-full px-4 py-2.5 rounded-lg border border-gray-200 text-sm outline-none focus:border-green-500"/>
+
+        @if (submitted && changePasswordForm.get('password')?.errors) {
+          <div class="text-red-500 text-xs mt-1">
+
+            @if (changePasswordForm.get('password')?.hasError('required')) {
+              <p>{{ 'settings.newRequired' | translate }}</p>
+            }
+
+            @if (changePasswordForm.get('password')?.hasError('minlength')) {
+              <p>{{ 'validation.passwordMin6' | translate }}</p>
+            }
+
+            @if (changePasswordForm.get('password')?.hasError('pattern')) {
+              <p>{{ 'settings.passwordPattern' | translate }}</p>
+            }
+
+          </div>
+        }
+
+        <p class="text-xs text-gray-400 mt-2">
+          {{ 'settings.passwordHint' | translate }}
+        </p>
+      </div>
+
+      <!-- Confirm Password -->
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-2">
+          {{ 'auth.confirmNew' | translate }}
+        </label>
+
+        <input
+          type="password"
+          formControlName="rePassword"
+          [placeholder]="'auth.phConfirmNew' | translate"
+          class="w-full px-4 py-2.5 rounded-lg border border-gray-200 text-sm outline-none focus:border-green-500"/>
+
+        @if (submitted && changePasswordForm.get('rePassword')?.hasError('required')) {
+          <p class="text-red-500 text-xs mt-1">
+            {{ 'settings.confirmRequired' | translate }}
+          </p>
+        }
+
+        @if (
+          submitted &&
+          changePasswordForm.hasError('passwordMismatch') &&
+          changePasswordForm.get('rePassword')?.value
+        ) {
+          <p class="text-red-500 text-xs mt-1">
+            {{ 'validation.mismatch' | translate }}
+          </p>
+        }
+      </div>
+
+      <!-- Submit -->
+      <button
+        type="submit"
+        [disabled]="changingPassword"
+        class="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold shadow-md shadow-amber-100 transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed">
+
+        <i class="fa-solid fa-lock"></i>
+        {{ (changingPassword ? 'settings.saving' : 'settings.changePassword') | translate }}
+      </button>
+
+    </form>
+
+  </section>
+
+</div>

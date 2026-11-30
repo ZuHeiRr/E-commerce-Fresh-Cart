@@ -1,0 +1,121 @@
+<div class="bg-gradient-to-br from-primary-600 via-primary-500 to-primary-400 text-white">
+  <div class="container mx-auto px-4 py-10 sm:py-14">
+    <nav class="flex items-center gap-2 text-sm text-white/70 mb-6 flex-wrap">
+      <a class="hover:text-white transition-colors cursor-pointer" routerLink="/home">{{ 'common.home' | translate }}</a
+      ><span class="text-white/40">/</span
+      ><a class="text-white font-medium" routerLink="/shop">{{ 'shop.allProducts' | translate }}</a>
+    </nav>
+    <div class="flex items-center gap-5">
+      <div
+        class="w-16 h-16 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center shadow-xl ring-1 ring-white/30"
+      >
+        <svg
+          data-prefix="fas"
+          data-icon="box-open"
+          class="svg-inline--fa fa-box-open text-3xl size-9"
+          role="img"
+          viewBox="0 0 640 512"
+          aria-hidden="true"
+        >
+          <path
+            fill="currentColor"
+            d="M560.3 237.2c10.4 11.8 28.3 14.4 41.8 5.5 14.7-9.8 18.7-29.7 8.9-44.4l-48-72c-2.8-4.2-6.6-7.7-11.1-10.2L351.4 4.7c-19.3-10.7-42.8-10.7-62.2 0L88.8 116c-5.4 3-9.7 7.4-12.6 12.8L27.7 218.7c-12.6 23.4-3.8 52.5 19.6 65.1l33 17.7 0 53.3c0 23 12.4 44.3 32.4 55.7l176 99.7c19.6 11.1 43.5 11.1 63.1 0l176-99.7c20.1-11.4 32.4-32.6 32.4-55.7l0-117.5zm-240-9.8L170.2 144 320.3 60.6 470.4 144 320.3 227.4zm-41.5 50.2l-21.3 46.2-165.8-88.8 25.4-47.2 161.7 89.8z"
+          ></path>
+        </svg>
+      </div>
+      <div>
+        @if (keyword()) {
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight">
+            {{ 'shop.searchResults' | translate: { keyword: keyword() } }}
+          </h1>
+          <p class="text-white/80 mt-1">{{ 'shop.searchSub' | translate }}</p>
+        } @else {
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight">{{ 'shop.allProducts' | translate }}</h1>
+          <p class="text-white/80 mt-1">{{ 'shop.sub' | translate }}</p>
+        }
+      </div>
+    </div>
+  </div>
+</div>
+<div class="container mx-auto px-4 py-8">
+  @if (loadingSpinner()) {
+    <app-skeleton type="products" [count]="10" />
+  } @else if (allProducts().length > 0) {
+    <div class="mb-6 flex flex-wrap items-center justify-between gap-3 text-sm text-gray-500">
+      <span>
+        @if (keyword()) {
+          {{ 'shop.resultsCount' | translate: { count: totalItems() } }}
+        } @else {
+          {{ 'shop.showing' | translate: { count: allProducts().length } }}
+        }
+      </span>
+
+      @if (keyword()) {
+        <a
+          routerLink="/shop"
+          class="inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-4 py-1.5 text-xs font-semibold text-gray-600 transition-colors hover:border-primary-300 hover:text-primary-600"
+        >
+          <i class="fa-solid fa-xmark"></i>
+          {{ 'shop.clearSearch' | translate }}
+        </a>
+      }
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+      @for (
+        product of allProducts()
+          | paginate
+            : {
+                id: 'productsPagination',
+                itemsPerPage: pageSize(),
+                currentPage: currentPage(),
+                totalItems: totalItems(),
+              };
+        track product._id
+      ) {
+        <app-product-cart [product]="product"></app-product-cart>
+      }
+    </div>
+
+    <div class="flex justify-center mt-10">
+      <pagination-controls
+        id="productsPagination"
+        [autoHide]="true"
+        [previousLabel]="'shop.prev' | translate"
+        [nextLabel]="'shop.next' | translate"
+        [screenReaderPaginationLabel]="'shop.pagination' | translate"
+        [screenReaderPageLabel]="'shop.page' | translate"
+        [screenReaderCurrentLabel]="'shop.currentPage' | translate"
+        (pageChange)="pageChanged($event)"
+      >
+      </pagination-controls>
+    </div>
+  } @else {
+    <div
+      class="flex flex-col items-center justify-center py-20 px-4 text-center bg-white rounded-2xl border border-gray-200"
+    >
+      <i
+        class="text-6xl text-gray-300 mb-5 fa-solid"
+        [class.fa-magnifying-glass]="keyword()"
+        [class.fa-box-open]="!keyword()"
+      ></i>
+
+      @if (keyword()) {
+        <h2 class="text-xl font-bold text-gray-800 mb-2">
+          {{ 'shop.noResultsFor' | translate: { keyword: keyword() } }}
+        </h2>
+        <p class="text-gray-500 text-sm">{{ 'shop.noResultsSub' | translate }}</p>
+      } @else {
+        <h2 class="text-xl font-bold text-gray-800 mb-2">{{ 'shop.noProducts' | translate }}</h2>
+        <p class="text-gray-500 text-sm">{{ 'shop.noProductsSub' | translate }}</p>
+      }
+
+      <a
+        routerLink="/shop"
+        class="mt-6 px-6 py-3 bg-primary-600 text-white rounded-xl hover:bg-primary-700 transition-colors"
+      >
+        {{ 'shop.viewAll' | translate }}
+      </a>
+    </div>
+  }
+</div>

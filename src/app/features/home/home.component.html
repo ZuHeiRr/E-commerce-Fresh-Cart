@@ -1,0 +1,539 @@
+@for (dir of [swiperDir()]; track dir) {
+<swiper-container
+  class="mySwiper"
+  [attr.dir]="dir"
+  navigation="true"
+  pagination="true"
+  pagination-clickable="true"
+  loop="true"
+  autoplay-delay="4000"
+  autoplay-disable-on-interaction="false"
+  speed="700"
+>
+  <!-- Slide 1 -->
+  <swiper-slide>
+    <div
+      class="h-100 flex items-center justify-center bg-cover bg-center"
+      style="background-image: url('assets/images/home-slider-1.d79601a8.png')"
+    >
+      <div
+        class="w-full h-full flex items-center bg-linear-to-r rtl:bg-linear-to-l from-green-600/90 to-green-400/40 py-20 px-4 text-white"
+      >
+        <div class="container mx-auto px-6 slide-content">
+          <h2 class="text-3xl md:text-5xl font-bold mb-4 max-w-lg leading-tight">
+            {{ 'home.heroTitle' | translate }}
+          </h2>
+
+          <p class="text-base md:text-lg">{{ 'home.heroSub' | translate }}</p>
+
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a
+              routerLink="/shop"
+              class="bg-white border-2 border-white text-green-600 inline-block px-6 py-2 rounded-lg font-semibold hover:scale-105 hover:bg-green-50 transition-all duration-300"
+            >
+              {{ 'common.shopNow' | translate }}
+            </a>
+
+            <a
+              routerLink="/orders"
+              class="bg-transparent border-2 border-white/70 text-white inline-block px-6 py-2 rounded-lg font-semibold hover:bg-white hover:text-green-600 hover:scale-105 transition-all duration-300"
+            >
+              {{ 'common.viewDeals' | translate }}
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </swiper-slide>
+
+  <!-- Slide 2 -->
+  <swiper-slide>
+    <div
+      class="h-100 flex items-center bg-cover bg-center"
+      style="background-image: url('assets/images/home-slider-1.d79601a8.png')"
+    >
+      <div
+        class="w-full h-full flex items-center bg-linear-to-r rtl:bg-linear-to-l from-green-700/90 to-transparent px-4 text-white"
+      >
+        <div class="container mx-auto p-6">
+          <h2 class="text-3xl md:text-5xl font-bold mb-4">{{ 'home.premiumTitle' | translate }}</h2>
+          <p class="text-base md:text-lg">{{ 'home.premiumSub' | translate }}</p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a
+              routerLink="/shop"
+              class="bg-white border-2 border-white text-[#2B7FFF] inline-block px-6 py-2 rounded-lg font-semibold hover:scale-105 hover:bg-green-50 transition-all duration-300"
+            >
+              {{ 'common.shopNow' | translate }}
+            </a>
+
+            <a
+              routerLink="/orders"
+              class="bg-transparent border-2 border-white/70 text-white inline-block px-6 py-2 rounded-lg font-semibold hover:bg-white hover:text-green-600 hover:scale-105 transition-all duration-300"
+            >
+              {{ 'common.learnMore' | translate }}
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </swiper-slide>
+
+  <!-- Slide 3 -->
+  <swiper-slide>
+    <div
+      class="h-100 flex items-center bg-cover bg-center"
+      style="background-image: url('assets/images/home-slider-1.d79601a8.png')"
+    >
+      <div
+        class="w-full h-full flex items-center bg-linear-to-r rtl:bg-linear-to-l from-green-700/90 to-transparent px-4 text-white"
+      >
+        <div class="container mx-auto px-6">
+          <h2 class="text-3xl md:text-5xl font-bold mb-4">{{ 'home.fastFreeTitle' | translate }}</h2>
+          <p class="text-base md:text-lg">{{ 'home.sameDay' | translate }}</p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a
+              routerLink="/shop"
+              class="bg-white border-2 border-white text-green-600 inline-block px-6 py-2 rounded-lg font-semibold hover:scale-105 hover:bg-green-50 transition-all duration-300"
+            >
+              {{ 'common.orderNow' | translate }}
+            </a>
+
+            <a
+              routerLink="/orders"
+              class="bg-transparent border-2 border-white/70 text-white inline-block px-6 py-2 rounded-lg font-semibold hover:bg-white hover:text-green-600 hover:scale-105 transition-all duration-300"
+            >
+              {{ 'common.deliveryInfo' | translate }}
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </swiper-slide>
+</swiper-container>
+}
+<section class="py-8 bg-gray-50">
+  <div class="container mx-auto p-8">
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div
+        class="flex items-center gap-4 bg-white p-4 rounded-xl shadow-sm hover:shadow-md transition-shadow duration-300"
+        style="opacity: 1; transform: none"
+      >
+        <div
+          class="bg-blue-50 text-blue-500 w-12 h-12 rounded-full flex items-center justify-center shrink-0"
+        >
+          <svg
+            data-prefix="fas"
+            data-icon="truck"
+            class="svg-inline--fa fa-truck text-xl size-5"
+            role="img"
+            viewBox="0 0 576 512"
+            aria-hidden="true"
+          >
+            <path
+              fill="currentColor"
+              d="M0 96C0 60.7 28.7 32 64 32l288 0c35.3 0 64 28.7 64 64l0 32 50.7 0c17 0 33.3 6.7 45.3 18.7L557.3 192c12 12 18.7 28.3 18.7 45.3L576 384c0 35.3-28.7 64-64 64l-3.3 0c-10.4 36.9-44.4 64-84.7 64s-74.2-27.1-84.7-64l-102.6 0c-10.4 36.9-44.4 64-84.7 64s-74.2-27.1-84.7-64L64 448c-35.3 0-64-28.7-64-64L0 96zM512 288l0-50.7-45.3-45.3-50.7 0 0 96 96 0zM192 424a40 40 0 1 0 -80 0 40 40 0 1 0 80 0zm232 40a40 40 0 1 0 0-80 40 40 0 1 0 0 80z"
+            ></path>
+          </svg>
+        </div>
+        <div>
+          <h3 class="font-semibold text-gray-800 text-sm">{{ 'common.freeShipping' | translate }}</h3>
+          <p class="text-xs text-gray-500">{{ 'footer.onOrdersOver' | translate }}</p>
+        </div>
+      </div>
+      <div
+        class="flex items-center gap-4 bg-white p-4 rounded-xl shadow-sm hover:shadow-md transition-shadow duration-300"
+        style="opacity: 1; transform: none"
+      >
+        <div
+          class="bg-emerald-50 text-emerald-500 w-12 h-12 rounded-full flex items-center justify-center shrink-0"
+        >
+          <svg
+            data-prefix="fas"
+            data-icon="shield-halved"
+            class="svg-inline--fa fa-shield-halved text-xs size-5"
+            role="img"
+            viewBox="0 0 512 512"
+            aria-hidden="true"
+          >
+            <path
+              fill="currentColor"
+              d="M256 0c4.6 0 9.2 1 13.4 2.9L457.8 82.8c22 9.3 38.4 31 38.3 57.2-.5 99.2-41.3 280.7-213.6 363.2-16.7 8-36.1 8-52.8 0-172.4-82.5-213.1-264-213.6-363.2-.1-26.2 16.3-47.9 38.3-57.2L242.7 2.9C246.9 1 251.4 0 256 0zm0 66.8l0 378.1c138-66.8 175.1-214.8 176-303.4l-176-74.6 0 0z"
+            ></path>
+          </svg>
+        </div>
+        <div>
+          <h3 class="font-semibold text-gray-800 text-sm">{{ 'common.securePayment' | translate }}</h3>
+          <p class="text-xs text-gray-500">{{ 'home.secureTransactions' | translate }}</p>
+        </div>
+      </div>
+      <div
+        class="flex items-center gap-4 bg-white p-4 rounded-xl shadow-sm hover:shadow-md transition-shadow duration-300"
+        style="opacity: 1; transform: none"
+      >
+        <div
+          class="bg-orange-50 text-orange-500 w-12 h-12 rounded-full flex items-center justify-center shrink-0"
+        >
+          <svg
+            data-prefix="fas"
+            data-icon="arrow-rotate-left"
+            class="svg-inline--fa fa-arrow-rotate-left text-xl size-5"
+            role="img"
+            viewBox="0 0 512 512"
+            aria-hidden="true"
+          >
+            <path
+              fill="currentColor"
+              d="M256 64c-56.8 0-107.9 24.7-143.1 64l47.1 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 192c-17.7 0-32-14.3-32-32L0 32C0 14.3 14.3 0 32 0S64 14.3 64 32l0 54.7C110.9 33.6 179.5 0 256 0 397.4 0 512 114.6 512 256S397.4 512 256 512c-87 0-163.9-43.4-210.1-109.7-10.1-14.5-6.6-34.4 7.9-44.6s34.4-6.6 44.6 7.9c34.8 49.8 92.4 82.3 157.6 82.3 106 0 192-86 192-192S362 64 256 64z"
+            ></path>
+          </svg>
+        </div>
+        <div>
+          <h3 class="font-semibold text-gray-800 text-sm">{{ 'common.easyReturns' | translate }}</h3>
+          <p class="text-xs text-gray-500">{{ 'footer.returnPolicy' | translate }}</p>
+        </div>
+      </div>
+      <div
+        class="flex items-center gap-4 bg-white p-4 rounded-xl shadow-sm hover:shadow-md transition-shadow duration-300"
+        style="opacity: 1; transform: none"
+      >
+        <div
+          class="bg-purple-50 text-purple-500 w-12 h-12 rounded-full flex items-center justify-center shrink-0"
+        >
+          <svg
+            data-prefix="fas"
+            data-icon="headset"
+            class="svg-inline--fa fa-headset text-xl size-5"
+            role="img"
+            viewBox="0 0 448 512"
+            aria-hidden="true"
+          >
+            <path
+              fill="currentColor"
+              d="M224 64c-79 0-144.7 57.3-157.7 132.7 9.3-3 19.3-4.7 29.7-4.7l16 0c26.5 0 48 21.5 48 48l0 96c0 26.5-21.5 48-48 48l-16 0c-53 0-96-43-96-96l0-64C0 100.3 100.3 0 224 0S448 100.3 448 224l0 168.1c0 66.3-53.8 120-120.1 120l-87.9-.1-32 0c-26.5 0-48-21.5-48-48s21.5-48 48-48l32 0c26.5 0 48 21.5 48 48l0 0 40 0c39.8 0 72-32.2 72-72l0-20.9c-14.1 8.2-30.5 12.8-48 12.8l-16 0c-26.5 0-48-21.5-48-48l0-96c0-26.5 21.5-48 48-48l16 0c10.4 0 20.3 1.6 29.7 4.7-13-75.3-78.6-132.7-157.7-132.7z"
+            ></path>
+          </svg>
+        </div>
+        <div>
+          <h3 class="font-semibold text-gray-800 text-sm">{{ 'common.support247' | translate }}</h3>
+          <p class="text-xs text-gray-500">{{ 'home.supportTeam' | translate }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="categories" class="py-10">
+  <div class="container mx-auto px-4">
+    <div class="flex flex-col sm:flex-row justify-between sm:items-center mb-8">
+      <div class="flex items-center gap-3 my-8">
+        <div class="h-8 w-1.5 bg-linear-to-b from-emerald-500 to-emerald-700 rounded-full"></div>
+        <h2 class="text-2xl md:text-3xl font-bold text-gray-800">
+          {{ 'home.shopBy' | translate }} <span class="text-emerald-600">{{ 'home.category' | translate }}</span>
+        </h2>
+      </div>
+      <a routerLink="/categories"
+        class="text-primary-600 self-end sm:self-auto hover:text-primary-700 font-medium flex items-center cursor-pointer"
+        >{{ 'home.viewAllCategories' | translate }}<svg
+          data-prefix="fas"
+          data-icon="arrow-right"
+          class="svg-inline--fa fa-arrow-right ml-2 rtl:-scale-x-100 w-5"
+         
+          role="img"
+          viewBox="0 0 512 512"
+          aria-hidden="true"
+        >
+          <path
+            fill="currentColor"
+            d="M502.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L402.7 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l370.7 0-105.4 105.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"
+          ></path></svg
+      ></a>
+    </div>
+    @if (categoriesLoading()) {
+      <app-skeleton type="categories" [count]="6" />
+    } @else {
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+        @for (cate of categoriesList(); track cate._id) {
+          <app-category-cart [cate]="cate"></app-category-cart>
+        }
+      </div>
+    }
+  </div>
+</section>
+<section class="py-10">
+  <div class="container mx-auto">
+    <div class="grid md:grid-cols-2 gap-6">
+      <div
+        class="relative overflow-hidden rounded-2xl bg-linear-to-br from-emerald-500 to-emerald-700 p-8 text-white"
+        style="opacity: 1; transform: none"
+      >
+        <div
+          class="absolute top-0 right-0 w-40 h-40 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2"
+        ></div>
+        <div
+          class="absolute bottom-0 left-0 w-32 h-32 bg-white/10 rounded-full translate-y-1/2 -translate-x-1/2"
+        ></div>
+        <div class="relative z-10">
+          <div
+            class="inline-flex items-center gap-2 bg-white/20 px-3 py-1 rounded-full text-sm mb-4"
+          >
+            <span>🔥</span><span>{{ 'home.dealOfDay' | translate }}</span>
+          </div>
+          <h3 class="text-2xl md:text-3xl font-bold mb-2">{{ 'home.organicFruits' | translate }}</h3>
+          <p class="text-white/80 mb-4">{{ 'home.organicFruitsSub' | translate }}</p>
+          <div class="flex items-center gap-4 mb-6">
+            <div class="text-3xl font-bold">{{ 'home.off40' | translate }}</div>
+            <div class="text-sm text-white/70">
+              {{ 'home.useCode' | translate }} <span class="font-bold text-white">ORGANIC40</span>
+            </div>
+          </div>
+          <a
+            class="inline-flex items-center gap-2 bg-white text-emerald-600 px-6 py-3 rounded-full font-semibold hover:bg-gray-100 transition-colors"
+            routerLink="/products"
+            >{{ 'common.shopNow' | translate }}<svg
+              data-prefix="fas"
+              data-icon="arrow-right"
+              class="svg-inline--fa fa-arrow-right rtl:-scale-x-100 w-4"
+              role="img"
+              viewBox="0 0 512 512"
+              aria-hidden="true"
+            >
+              <path
+                fill="currentColor"
+                d="M502.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L402.7 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l370.7 0-105.4 105.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"
+              ></path></svg
+          ></a>
+        </div>
+      </div>
+      <div
+        class="relative overflow-hidden rounded-2xl bg-linear-to-br from-orange-400 to-rose-500 p-8 text-white"
+        style="opacity: 1; transform: none"
+      >
+        <div
+          class="absolute top-0 right-0 w-40 h-40 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2"
+        ></div>
+        <div
+          class="absolute bottom-0 left-0 w-32 h-32 bg-white/10 rounded-full translate-y-1/2 -translate-x-1/2"
+        ></div>
+        <div class="relative z-10">
+          <div
+            class="inline-flex items-center gap-2 bg-white/20 px-3 py-1 rounded-full text-sm mb-4"
+          >
+            <span>✨</span><span>{{ 'home.newArrivals' | translate }}</span>
+          </div>
+          <h3 class="text-2xl md:text-3xl font-bold mb-2">{{ 'home.exoticVeg' | translate }}</h3>
+          <p class="text-white/80 mb-4">{{ 'home.exoticVegSub' | translate }}</p>
+          <div class="flex items-center gap-4 mb-6">
+            <div class="text-3xl font-bold">{{ 'home.off25' | translate }}</div>
+            <div class="text-sm text-white/70">
+              {{ 'home.useCode' | translate }} <span class="font-bold text-white">FRESH25</span>
+            </div>
+          </div>
+          <a
+            class="inline-flex items-center gap-2 bg-white text-orange-500 px-6 py-3 rounded-full font-semibold hover:bg-gray-100 transition-colors"
+            routerLink="/shop"
+            >{{ 'common.exploreNow' | translate }}<svg
+              data-prefix="fas"
+              data-icon="arrow-right"
+              class="svg-inline--fa fa-arrow-right rtl:-scale-x-100 w-4"
+              role="img"
+              viewBox="0 0 512 512"
+              aria-hidden="true"
+            >
+              <path
+                fill="currentColor"
+                d="M502.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L402.7 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l370.7 0-105.4 105.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"
+              ></path></svg
+          ></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="py-10">
+  <div class="container mx-auto px-8">
+    <div class="flex items-center gap-3 my-8">
+      <div class="h-8 w-1.5 bg-linear-to-b from-emerald-500 to-emerald-700 rounded-full"></div>
+      <h2 class="text-3xl font-bold text-gray-800">
+        {{ 'home.featured' | translate }} <span class="text-emerald-600">{{ 'home.products' | translate }}</span>
+      </h2>
+    </div>
+    @if (productsLoading()) {
+      <app-skeleton type="products" [count]="10" />
+    } @else {
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+        @for (product of productsList(); track product._id) {
+          <app-product-cart [product]="product"></app-product-cart>
+        }
+      </div>
+    }
+  </div>
+</section>
+<section class="py-16 bg-linear-to-b from-white to-gray-50 overflow-x-clip">
+  <div class="container mx-auto">
+    <div class="relative">
+      <div
+        class="bg-linear-to-br from-emerald-50 via-white to-teal-50 rounded-[2.5rem] border border-emerald-100/50 shadow-2xl shadow-emerald-500/10 overflow-hidden"
+      >
+        <!-- Decorative Background -->
+        <div
+          class="absolute top-0 right-0 w-80 h-80 bg-linear-to-br from-emerald-200/40 to-transparent rounded-full blur-3xl -translate-y-1/2 translate-x-1/4 pointer-events-none"
+        ></div>
+
+        <div
+          class="absolute bottom-0 left-0 w-64 h-64 bg-linear-to-tr from-teal-200/30 to-transparent rounded-full blur-3xl translate-y-1/2 -translate-x-1/4 pointer-events-none"
+        ></div>
+
+        <div class="relative grid lg:grid-cols-5 gap-8 p-8 lg:p-14">
+          <!-- Left Content -->
+          <div class="lg:col-span-3 space-y-6">
+            <div class="flex items-center gap-4">
+              <div
+                class="w-14 h-14 bg-linear-to-br from-emerald-500 to-teal-500 rounded-2xl flex items-center justify-center shadow-lg shadow-emerald-500/30"
+              >
+                <i class="fa-solid fa-envelope text-white text-xl"></i>
+              </div>
+
+              <div>
+                <h3 class="text-sm font-semibold text-emerald-600 uppercase tracking-wide">
+                  {{ 'home.newsletter' | translate }}
+                </h3>
+                <p class="text-xs text-gray-500">{{ 'home.subscribers' | translate }}</p>
+              </div>
+            </div>
+
+            <div>
+              <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 leading-snug">
+                {{ 'home.newsTitle1' | translate }}
+                <span class="text-emerald-600"> {{ 'home.newsTitle2' | translate }}</span>
+              </h2>
+
+              <p class="text-gray-500 mt-3 text-lg">
+                {{ 'home.newsSub' | translate }}
+              </p>
+            </div>
+
+            <!-- Features -->
+            <div class="flex flex-wrap gap-3">
+              <div
+                class="flex items-center gap-2.5 bg-white/80 backdrop-blur-sm border border-emerald-100 px-4 py-2.5 rounded-full shadow-sm"
+              >
+                <div class="w-7 h-7 bg-emerald-100 rounded-full flex items-center justify-center">
+                  <i class="fa-solid fa-leaf text-emerald-600 text-xs"></i>
+                </div>
+                <span class="text-sm font-medium text-gray-700"> {{ 'home.freshPicks' | translate }} </span>
+              </div>
+
+              <div
+                class="flex items-center gap-2.5 bg-white/80 backdrop-blur-sm border border-emerald-100 px-4 py-2.5 rounded-full shadow-sm"
+              >
+                <div class="w-7 h-7 bg-emerald-100 rounded-full flex items-center justify-center">
+                  <i class="fa-solid fa-truck text-emerald-600 text-xs"></i>
+                </div>
+                <span class="text-sm font-medium text-gray-700"> {{ 'home.freeDeliveryCodes' | translate }} </span>
+              </div>
+
+              <div
+                class="flex items-center gap-2.5 bg-white/80 backdrop-blur-sm border border-emerald-100 px-4 py-2.5 rounded-full shadow-sm"
+              >
+                <div class="w-7 h-7 bg-emerald-100 rounded-full flex items-center justify-center">
+                  <i class="fa-solid fa-tag text-emerald-600 text-xs"></i>
+                </div>
+                <span class="text-sm font-medium text-gray-700"> {{ 'home.membersDeals' | translate }} </span>
+              </div>
+            </div>
+
+            <!-- Subscribe Form -->
+            <form class="pt-2">
+              <div class="flex flex-col sm:flex-row gap-3">
+                <div class="relative flex-1 min-w-0">
+                  <input
+                    type="email"
+                    placeholder="you@example.com"
+                    class="w-full min-w-0 pl-5 pr-5 py-4 bg-white border-2 border-gray-200 rounded-2xl text-gray-800 placeholder-gray-400 focus:outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 transition-all text-base shadow-sm"
+                    required
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  class="shrink-0 group flex items-center justify-center gap-3 px-8 py-4 rounded-2xl font-semibold text-base transition-all duration-300 shadow-lg bg-linear-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-teal-500 text-white shadow-emerald-500/30 hover:shadow-emerald-500/40 hover:scale-[1.02]"
+                >
+                  <span>{{ 'home.subscribe' | translate }}</span>
+                  <i
+                    class="fa-solid fa-arrow-right rtl:-scale-x-100 text-sm group-hover:translate-x-1 transition-transform"
+                  ></i>
+                </button>
+              </div>
+
+              <p class="text-xs text-gray-400 mt-3 pl-1">{{ 'home.noSpam' | translate }}</p>
+            </form>
+          </div>
+
+          <!-- Right Content -->
+          <div class="lg:col-span-2 lg:border-l lg:border-emerald-100 lg:pl-8 min-w-0">
+            <div class="h-full flex flex-col justify-center">
+              <div
+                class="bg-linear-to-br from-gray-900 to-gray-800 rounded-3xl p-8 text-white relative overflow-hidden"
+              >
+                <div
+                  class="absolute top-0 right-0 w-32 h-32 bg-emerald-500/20 rounded-full blur-2xl"
+                ></div>
+
+                <div
+                  class="absolute bottom-0 left-0 w-24 h-24 bg-teal-500/20 rounded-full blur-2xl"
+                ></div>
+
+                <div class="relative space-y-5">
+                  <div
+                    class="inline-block bg-emerald-500/20 text-emerald-400 text-xs font-semibold px-3 py-1.5 rounded-full border border-emerald-500/30"
+                  >
+                    {{ 'home.mobileApp' | translate }}
+                  </div>
+
+                  <h3 class="text-2xl font-bold leading-tight">{{ 'home.appTitle' | translate }}</h3>
+
+                  <p class="text-gray-400 text-sm leading-relaxed">
+                    {{ 'home.appSub' | translate }}
+                  </p>
+
+                  <div class="flex flex-col gap-3 pt-2">
+                    <a
+                      role="link" tabindex="0"
+                      class="flex items-center gap-3 bg-white/10 hover:bg-white/15 backdrop-blur-sm border border-white/10 px-4 py-3 rounded-xl transition-all hover:scale-[1.02]"
+                    >
+                      <i class="fa-brands fa-apple text-2xl"></i>
+                      <div class="text-left">
+                        <div class="text-[10px] text-gray-400 uppercase tracking-wide">
+                          {{ 'home.downloadOn' | translate }}
+                        </div>
+                        <div class="text-sm font-semibold -mt-0.5">App Store</div>
+                      </div>
+                    </a>
+
+                    <a
+                      role="link" tabindex="0"
+                      class="flex items-center gap-3 bg-white/10 hover:bg-white/15 backdrop-blur-sm border border-white/10 px-4 py-3 rounded-xl transition-all hover:scale-[1.02]"
+                    >
+                      <i class="fa-brands fa-google-play text-2xl"></i>
+                      <div class="text-left">
+                        <div class="text-[10px] text-gray-400 uppercase tracking-wide">
+                          {{ 'home.getItOn' | translate }}
+                        </div>
+                        <div class="text-sm font-semibold -mt-0.5">Google Play</div>
+                      </div>
+                    </a>
+                  </div>
+
+                  <div class="flex items-center gap-2 pt-2 text-sm">
+                    <span class="text-yellow-400">★★★★★</span>
+                    <span class="text-gray-400">{{ 'home.downloads' | translate }}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
